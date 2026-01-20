@@ -1,15 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:my_notes/widgets/custom_app_bar.dart';
+import 'package:my_notes/widgets/notes_list_view.dart';
 
 class NotesViewBody extends StatelessWidget {
-  const NotesViewBody({Key? key}) : super(key: key);
+  const NotesViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
+      padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Column(
-        children: [const SizedBox(height: 40), const CustomAppBar()],
+        children: [
+          // FIXED App Bar Section - This will NOT scroll
+          const SizedBox(height: 50),
+          const CustomAppBar(),
+
+          // SCROLLABLE ListView - This will scroll INDEPENDENTLY
+          Expanded(child: NotesListView()),
+        ],
       ),
     );
   }
