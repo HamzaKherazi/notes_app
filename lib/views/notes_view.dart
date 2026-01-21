@@ -6,6 +6,13 @@ class NotesView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(body: NotesViewBody());
+    return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: const Color.fromARGB(255, 186, 112, 0),
+        onPressed: () {},
+        child: Icon(Icons.add, size: 24),
+      ),
+      body: const NotesViewBody(),
+    );
   }
 }
