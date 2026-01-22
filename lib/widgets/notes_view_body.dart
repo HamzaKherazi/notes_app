@@ -13,7 +13,7 @@ class NotesViewBody extends StatelessWidget {
         children: [
           // FIXED App Bar Section - This will NOT scroll
           const SizedBox(height: 50),
-          const CustomAppBar(),
+          const CustomAppBar(title: 'Notes', icon: Icons.search),
 
           // SCROLLABLE ListView - This will scroll INDEPENDENTLY
           Expanded(child: NotesListView()),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:my_notes/views/edit_note_view.dart';
 
 class NoteItem extends StatelessWidget {
   const NoteItem({super.key});
@@ -6,7 +7,9 @@ class NoteItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        Navigator.pushNamed(context, EditNoteView.id);
+      },
       child: Container(
         decoration: BoxDecoration(
           color: const Color.fromARGB(255, 245, 196, 117),

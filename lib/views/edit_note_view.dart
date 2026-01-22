@@ -1,0 +1,14 @@
+import 'package:flutter/material.dart';
+
+import 'package:my_notes/widgets/edit_note_view_body.dart';
+
+class EditNoteView extends StatelessWidget {
+  const EditNoteView({Key? key}) : super(key: key);
+
+  static String id = 'EditNoteView';
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(body: EditNoteViewBody());
+  }
+}
