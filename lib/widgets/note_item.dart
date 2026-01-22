@@ -27,7 +27,7 @@ class NoteItem extends StatelessWidget {
                   'You should learn time management - Amjad Samir Podcast',
                   style: TextStyle(
                     fontSize: 18,
-                    color: const Color.fromARGB(255, 100, 100, 100),
+                    color: const Color.fromARGB(255, 71, 71, 71),
                   ),
                 ),
               ),
@@ -40,9 +40,7 @@ class NoteItem extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Text(
                 'January 20,2026',
-                style: TextStyle(
-                  color: const Color.fromARGB(255, 100, 100, 100),
-                ),
+                style: TextStyle(color: const Color.fromARGB(255, 71, 71, 71)),
               ),
             ),
           ],
