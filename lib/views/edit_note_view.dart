@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:my_notes/widgets/edit_note_view_body.dart';
 
 class EditNoteView extends StatelessWidget {
-  const EditNoteView({Key? key}) : super(key: key);
+  const EditNoteView({super.key});
 
   static String id = 'EditNoteView';
 

@@ -3,7 +3,7 @@ import 'package:my_notes/widgets/custom_app_bar.dart';
 import 'package:my_notes/widgets/custom_text_field.dart';
 
 class EditNoteViewBody extends StatelessWidget {
-  const EditNoteViewBody({Key? key}) : super(key: key);
+  const EditNoteViewBody({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -12,13 +12,19 @@ class EditNoteViewBody extends StatelessWidget {
       child: Column(
         children: [
           const SizedBox(height: 50),
-          CustomAppBar(title: 'Edit Note', icon: Icons.done),
+          CustomAppBar(
+            title: 'Edit Note',
+            icon: Icons.done,
+            onTap: () {
+              Navigator.pop(context);
+            },
+          ),
           const SizedBox(height: 40),
 
-          CustomTextField(hintText: 'title'),
+          const CustomTextField(hintText: 'title'),
           const SizedBox(height: 16),
 
-          CustomTextField(hintText: 'Content', maxLines: 5),
+          const CustomTextField(hintText: 'Content', maxLines: 5),
         ],
       ),
     );
