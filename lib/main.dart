@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:my_notes/constatnts.dart';
+import 'package:my_notes/models/note.dart';
 import 'package:my_notes/views/notes_view.dart';
 
 void main() async {
   await Hive.initFlutter();
   await Hive.openBox(kNotesBox);
+  Hive.registerAdapter(NoteAdapter());
 
   runApp(const NotesApp());
 }
