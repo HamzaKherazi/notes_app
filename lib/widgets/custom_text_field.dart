@@ -5,18 +5,35 @@ import 'package:my_notes/widgets/build_border.dart';
 class CustomTextField extends StatelessWidget {
   final String hintText;
   final int maxLines;
-  const CustomTextField({super.key, required this.hintText, this.maxLines = 1});
+  final void Function(String?)? onSaved;
+  const CustomTextField({
+    super.key,
+    required this.hintText,
+    this.maxLines = 1,
+    this.onSaved,
+  });
   @override
   Widget build(BuildContext context) {
-    return TextField(
+    return TextFormField(
+      validator: (value) {
+        if (value?.isEmpty ?? true) {
+          return 'this field is required!';
+        } else {
+          return null;
+        }
+      },
+      onSaved: onSaved,
       maxLines: maxLines,
       style: TextStyle(fontSize: 14, color: Colors.white),
       decoration: InputDecoration(
         hintText: hintText,
-        hintStyle: TextStyle(fontSize: 14, color: kPrimaryColor),
+        hintStyle: TextStyle(
+          fontSize: 14,
+          color: const Color.fromARGB(255, 189, 189, 189),
+        ),
 
         enabledBorder: buildBorder(),
-        focusedBorder: buildBorder(borderColor: kPrimaryColor),
+        focusedBorder: buildBorder(borderColor: kPrimaryColor, width: 2),
 
         border: buildBorder(),
       ),

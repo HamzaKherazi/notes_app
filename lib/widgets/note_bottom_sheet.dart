@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:my_notes/widgets/custom_buton.dart';
-import 'package:my_notes/widgets/custom_text_field.dart';
+import 'package:my_notes/widgets/add_note_form.dart';
 
 class NoteBottomSheet extends StatelessWidget {
   const NoteBottomSheet({super.key});
@@ -14,17 +13,7 @@ class NoteBottomSheet extends StatelessWidget {
         top: 20,
         bottom: MediaQuery.of(context).viewInsets.bottom + 20,
       ), // Keyboard aware
-      child: SingleChildScrollView(
-        child: Column(
-          children: [
-            CustomTextField(hintText: 'Title'),
-            SizedBox(height: 16),
-            CustomTextField(hintText: 'Content', maxLines: 5),
-            SizedBox(height: 32),
-            CustomButton(),
-          ],
-        ),
-      ),
+      child: SingleChildScrollView(child: AddNoteForm()),
     );
   }
 }
