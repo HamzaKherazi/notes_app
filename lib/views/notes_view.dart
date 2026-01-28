@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:my_notes/constatnts.dart';
-import 'package:my_notes/widgets/note_bottom_sheet.dart';
+import 'package:my_notes/widgets/add_note_bottom_sheet.dart';
 import 'package:my_notes/widgets/notes_view_body.dart';
 
 class NotesView extends StatelessWidget {
@@ -18,7 +18,7 @@ class NotesView extends StatelessWidget {
             backgroundColor: const Color.fromARGB(255, 57, 56, 56),
             context: context,
             builder: (context) {
-              return NoteBottomSheet();
+              return AddNoteBottomSheet();
             },
           );
         },
