@@ -15,7 +15,7 @@ class AddNoteCubit extends Cubit<AddNoteState> {
       await notesBox.add(note);
       emit(AddNoteSuccess());
     } catch (e) {
-      emit(AddNoteFailing(errMessage: 'failed to add note'));
+      emit(AddNoteFailing(errMessage: e.toString()));
     }
   }
 }

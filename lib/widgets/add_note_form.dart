@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:my_notes/cubits/cubit/add_note_cubit.dart';
+import 'package:my_notes/models/note.dart';
 import 'package:my_notes/widgets/custom_buton.dart';
 import 'package:my_notes/widgets/custom_text_field.dart';
 
@@ -39,6 +42,12 @@ class _AddNoteFormState extends State<AddNoteForm> {
             onTap: () {
               if (formKey.currentState!.validate()) {
                 formKey.currentState!.save();
+                var note = Note(
+                  title: title!,
+                  subtitle: content!,
+                  date: DateTime.now().toString(),
+                );
+                BlocProvider.of<AddNoteCubit>(context).addNote(note);
               } else {
                 autovalidateMode = AutovalidateMode.always;
                 setState(() {});

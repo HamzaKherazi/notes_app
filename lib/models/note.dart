@@ -10,13 +10,6 @@ class Note extends HiveObject {
   final String subtitle;
   @HiveField(2)
   final String date;
-  @HiveField(3)
-  final int color;
 
-  Note({
-    required this.title,
-    required this.subtitle,
-    required this.date,
-    required this.color,
-  });
+  Note({required this.title, required this.subtitle, required this.date});
 }
