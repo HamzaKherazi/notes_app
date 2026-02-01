@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:my_notes/constatnts.dart';
-import 'package:my_notes/cubits/cubit/add_note_cubit.dart';
 import 'package:my_notes/models/note.dart';
 import 'package:my_notes/simple_bloc_observer.dart';
 import 'package:my_notes/views/notes_view.dart';
