@@ -1,9 +1,13 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
+
+import 'package:my_notes/models/note.dart';
 import 'package:my_notes/views/edit_note_view.dart';
 
 class NoteItem extends StatelessWidget {
-  const NoteItem({super.key});
+  const NoteItem({Key? key, required this.note}) : super(key: key);
 
+  final Note note;
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
@@ -28,13 +32,13 @@ class NoteItem extends StatelessWidget {
           children: [
             ListTile(
               title: Text(
-                'Flutter Tips',
+                note.title,
                 style: const TextStyle(fontSize: 26, color: Colors.black),
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Text(
-                  'You should learn time management - Amjad Samir Podcast',
+                  note.subtitle,
                   style: TextStyle(
                     fontSize: 18,
                     color: const Color.fromARGB(255, 71, 71, 71),
@@ -49,7 +53,7 @@ class NoteItem extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 24),
               child: Text(
-                'January 20,2026',
+                note.date,
                 style: TextStyle(color: const Color.fromARGB(255, 71, 71, 71)),
               ),
             ),

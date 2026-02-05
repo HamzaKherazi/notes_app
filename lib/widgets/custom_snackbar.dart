@@ -17,21 +17,16 @@ class CustomSnackBar {
     final overlay = Overlay.of(context);
 
     _currentEntry = OverlayEntry(
-      builder: (context) => Positioned(
-        bottom: 16,
-        left: 16,
-        right: 16,
-        child: _CustomSnackBarContent(
-          message: message,
-          backgroundColor: backgroundColor,
-          cornerRadius: cornerRadius,
-          icon: icon,
-          duration: duration,
-          onDismiss: () {
-            _currentEntry?.remove();
-            _currentEntry = null;
-          },
-        ),
+      builder: (context) => _CustomSnackBarContent(
+        message: message,
+        backgroundColor: backgroundColor,
+        cornerRadius: cornerRadius,
+        icon: icon,
+        duration: duration,
+        onDismiss: () {
+          _currentEntry?.remove();
+          _currentEntry = null;
+        },
       ),
     );
 
@@ -100,7 +95,8 @@ class _CustomSnackBarContent extends StatefulWidget {
 class _CustomSnackBarContentState extends State<_CustomSnackBarContent>
     with SingleTickerProviderStateMixin {
   late AnimationController _controller;
-  late Animation<double> _animation;
+  late Animation<Offset> _slideAnimation;
+  late Animation<double> _fadeAnimation;
 
   @override
   void initState() {
@@ -111,10 +107,26 @@ class _CustomSnackBarContentState extends State<_CustomSnackBarContent>
       vsync: this,
     );
 
-    _animation = CurvedAnimation(
-      parent: _controller,
-      curve: Curves.easeOut,
-      reverseCurve: Curves.easeIn,
+    // Slide animation from bottom to top
+    _slideAnimation =
+        Tween<Offset>(
+          begin: const Offset(0, 1.0), // Start from bottom (below screen)
+          end: Offset.zero, // End at normal position
+        ).animate(
+          CurvedAnimation(
+            parent: _controller,
+            curve: Curves.easeOut,
+            reverseCurve: Curves.easeIn,
+          ),
+        );
+
+    // Fade animation
+    _fadeAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOut,
+        reverseCurve: Curves.easeIn,
+      ),
     );
 
     // Start show animation
@@ -140,48 +152,53 @@ class _CustomSnackBarContentState extends State<_CustomSnackBarContent>
 
   @override
   Widget build(BuildContext context) {
-    return ScaleTransition(
-      scale: _animation,
-      child: FadeTransition(
-        opacity: _animation,
-        child: Material(
-          color: Colors.transparent,
-          child: Container(
-            decoration: BoxDecoration(
-              color: widget.backgroundColor,
-              borderRadius: BorderRadius.circular(widget.cornerRadius),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
-                  blurRadius: 10,
-                  spreadRadius: 1,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              mainAxisAlignment: MainAxisAlignment.start,
-              children: [
-                if (widget.icon != null) ...[
-                  Icon(widget.icon, color: Colors.white, size: 20),
-                  const SizedBox(width: 8),
-                ],
-                Flexible(
-                  child: Text(
-                    widget.message,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 14,
-                      fontWeight: FontWeight.w500,
-                    ),
-                    textAlign: TextAlign.center,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+    return Positioned(
+      bottom: 16,
+      left: 16,
+      right: 16,
+      child: SlideTransition(
+        position: _slideAnimation,
+        child: FadeTransition(
+          opacity: _fadeAnimation,
+          child: Material(
+            color: Colors.transparent,
+            child: Container(
+              decoration: BoxDecoration(
+                color: widget.backgroundColor,
+                borderRadius: BorderRadius.circular(widget.cornerRadius),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.1),
+                    blurRadius: 10,
+                    spreadRadius: 1,
+                    offset: const Offset(0, 2),
                   ),
-                ),
-              ],
+                ],
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 18),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  if (widget.icon != null) ...[
+                    Icon(widget.icon, color: Colors.white, size: 20),
+                    const SizedBox(width: 8),
+                  ],
+                  Flexible(
+                    child: Text(
+                      widget.message,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                      ),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),
