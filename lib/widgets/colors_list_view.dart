@@ -1,4 +1,6 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:my_notes/cubits/add_note_cubit/add_note_cubit.dart';
 import 'package:my_notes/widgets/color_item.dart';
 
 class ColorsListview extends StatefulWidget {
@@ -16,9 +18,9 @@ class _ColorsListviewState extends State<ColorsListview> {
     Color(0xFFA8AFBB),
     Color(0xFF599DBC),
     Color(0xFFE7B24F),
-    Color(0xFFF3D18E),
-    Color(0xFF43AE9E),
+    Color(0xFFF5C475),
     Color(0xFFB7D14F),
+    Color(0xFF43AE9E),
     Color(0xFF88A29B),
     Color(0xFFB1CDCC),
     Color(0xFFD6E9E5),
@@ -35,9 +37,11 @@ class _ColorsListviewState extends State<ColorsListview> {
             padding: const EdgeInsets.symmetric(horizontal: 4),
             child: GestureDetector(
               onTap: () {
-                setState(() {
-                  selectedIndex = index;
-                });
+                selectedIndex = index;
+
+                BlocProvider.of<AddNoteCubit>(context).color =
+                    colors[selectedIndex];
+                setState(() {});
               },
               child: ColorItem(
                 color: colors[index],

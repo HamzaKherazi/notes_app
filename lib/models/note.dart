@@ -1,3 +1,4 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:hive/hive.dart';
 
 part 'note.g.dart';
@@ -10,6 +11,12 @@ class Note extends HiveObject {
   String content;
   @HiveField(2)
   final String date;
-
-  Note({required this.title, required this.content, required this.date});
+  @HiveField(3)
+  int color;
+  Note({
+    required this.title,
+    required this.content,
+    required this.date,
+    required this.color,
+  });
 }
