@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:my_notes/constatnts.dart';
+import 'package:my_notes/cubits/notes_cubit/notes_cubit.dart';
 import 'package:my_notes/models/note.dart';
 import 'package:my_notes/simple_bloc_observer.dart';
 import 'package:my_notes/views/notes_view.dart';
@@ -21,14 +22,17 @@ class NotesApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      theme: ThemeData(
-        scaffoldBackgroundColor: Color(0xFF303030),
-        brightness: Brightness.dark,
-      ),
-      debugShowCheckedModeBanner: false,
+    return BlocProvider(
+      create: (context) => NotesCubit(),
+      child: MaterialApp(
+        theme: ThemeData(
+          scaffoldBackgroundColor: Color(0xFF303030),
+          brightness: Brightness.dark,
+        ),
+        debugShowCheckedModeBanner: false,
 
-      home: NotesView(),
+        home: NotesView(),
+      ),
     );
   }
 }
