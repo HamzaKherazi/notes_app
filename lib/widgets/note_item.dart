@@ -46,7 +46,9 @@ class NoteItem extends StatelessWidget {
                 ),
               ),
               trailing: IconButton(
-                onPressed: () {},
+                onPressed: () async {
+                  await note.delete();
+                },
                 icon: const Icon(Icons.delete, color: Colors.black, size: 30),
               ),
             ),
