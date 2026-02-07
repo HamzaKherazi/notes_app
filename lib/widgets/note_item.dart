@@ -7,7 +7,7 @@ import 'package:my_notes/models/note.dart';
 import 'package:my_notes/views/edit_note_view.dart';
 
 class NoteItem extends StatelessWidget {
-  const NoteItem({Key? key, required this.note}) : super(key: key);
+  const NoteItem({super.key, required this.note});
 
   final Note note;
   @override
@@ -18,7 +18,7 @@ class NoteItem extends StatelessWidget {
           context,
           MaterialPageRoute(
             builder: (context) {
-              return EditNoteView();
+              return EditNoteView(note: note);
             },
           ),
         );
@@ -40,7 +40,7 @@ class NoteItem extends StatelessWidget {
               subtitle: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 16),
                 child: Text(
-                  note.subtitle,
+                  note.content,
                   style: TextStyle(
                     fontSize: 18,
                     color: const Color.fromARGB(255, 71, 71, 71),
@@ -49,8 +49,7 @@ class NoteItem extends StatelessWidget {
               ),
               trailing: IconButton(
                 onPressed: () {
-                  note.delete();
-                  BlocProvider.of<NotesCubit>(context).getAllNotes();
+                  _showDeleteDialog(context);
                 },
                 icon: const Icon(Icons.delete, color: Colors.black, size: 30),
               ),
@@ -65,6 +64,43 @@ class NoteItem extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Future<void> _showDeleteDialog(BuildContext context) async {
+    return showDialog<void>(
+      context: context,
+      barrierDismissible: false, // User must tap a button to close
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text(
+            'Delete Note',
+            style: TextStyle(fontWeight: FontWeight.bold),
+          ),
+          content: const Text('Are you sure you want to delete this note?'),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Cancel'),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close dialog
+              },
+            ),
+            TextButton(
+              child: const Text(
+                'Delete',
+                style: TextStyle(color: Color.fromARGB(255, 255, 106, 95)),
+              ),
+              onPressed: () {
+                // Delete note logic here
+                note.delete();
+                BlocProvider.of<NotesCubit>(context).getAllNotes();
+
+                Navigator.of(context).pop(); // Close dialog
+              },
+            ),
+          ],
+        );
+      },
     );
   }
 }

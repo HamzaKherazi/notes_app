@@ -4,17 +4,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 class SimpleBlocObserver implements BlocObserver {
   @override
   void onChange(BlocBase bloc, Change change) {
-    debugPrint('On Change: $change');
+    // debugPrint('On Change: $change');
   }
 
   @override
   void onClose(BlocBase bloc) {
-    debugPrint('On Close: $bloc');
+    // debugPrint('On Close: $bloc');
   }
 
   @override
   void onCreate(BlocBase bloc) {
-    debugPrint('On Create: $bloc');
+    // debugPrint('On Create: $bloc');
   }
 
   @override

@@ -6,11 +6,11 @@ class CustomAppBar extends StatelessWidget {
     super.key,
     required this.title,
     required this.icon,
-    required this.onTap,
+    required this.onPressed,
   });
   final String title;
   final IconData icon;
-  final VoidCallback onTap;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class CustomAppBar extends StatelessWidget {
       children: [
         Text(title, style: TextStyle(fontSize: 24)),
         const Spacer(),
-        CustomSearchIcon(icon: icon, onTap: onTap),
+        CustomSearchIcon(icon: icon, onPressed: onPressed),
       ],
     );
   }

@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 
 class CustomSearchIcon extends StatelessWidget {
-  const CustomSearchIcon({super.key, required this.icon, required this.onTap});
+  const CustomSearchIcon({
+    super.key,
+    required this.icon,
+    required this.onPressed,
+  });
 
   final IconData icon;
-  final VoidCallback onTap;
+  final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +20,7 @@ class CustomSearchIcon extends StatelessWidget {
         color: Colors.white.withOpacity(0.05),
       ),
       child: Center(
-        child: IconButton(icon: Icon(icon), onPressed: onTap),
+        child: IconButton(icon: Icon(icon), onPressed: onPressed),
       ),
     );
   }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:my_notes/cubits/add_note_cubit/add_note_cubit.dart';
-import 'package:my_notes/cubits/notes_cubit/notes_cubit.dart';
 import 'package:my_notes/helpers/get_date.dart';
 import 'package:my_notes/models/note.dart';
 import 'package:my_notes/widgets/custom_buton.dart';
@@ -46,7 +45,7 @@ class _AddNoteFormState extends State<AddNoteForm> {
                 formKey.currentState!.save();
                 var note = Note(
                   title: title!,
-                  subtitle: content!,
+                  content: content!,
                   date: MyDate.getDate(),
                 );
                 BlocProvider.of<AddNoteCubit>(context).addNote(note);

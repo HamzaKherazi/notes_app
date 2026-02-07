@@ -6,15 +6,18 @@ class CustomTextField extends StatelessWidget {
   final String hintText;
   final int maxLines;
   final void Function(String?)? onSaved;
+  final String? initialValue;
   const CustomTextField({
     super.key,
     required this.hintText,
     this.maxLines = 1,
     this.onSaved,
+    this.initialValue,
   });
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      initialValue: initialValue,
       validator: (value) {
         if (value?.isEmpty ?? true) {
           return 'this field is required!';

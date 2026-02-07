@@ -26,7 +26,7 @@ class _NotesViewBodyState extends State<NotesViewBody> {
         children: [
           // FIXED App Bar Section - This will NOT scroll
           const SizedBox(height: 50),
-          CustomAppBar(title: 'Notes', icon: Icons.search, onTap: () {}),
+          CustomAppBar(title: 'Notes', icon: Icons.search, onPressed: () {}),
           const Expanded(child: NotesListView()),
         ],
       ),
