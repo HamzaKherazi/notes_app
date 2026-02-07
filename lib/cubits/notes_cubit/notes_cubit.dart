@@ -9,12 +9,11 @@ part 'notes_state.dart';
 class NotesCubit extends Cubit<NotesState> {
   NotesCubit() : super(NotesInitial());
 
+  List<Note>? notes;
+
   getAllNotes() {
-    try {
-      Box<Note> notesBox = Hive.box<Note>(kNotesBox);
-      emit(NotesSuccess(notesList: notesBox.values.toList()));
-    } on Exception catch (e) {
-      emit(NotesFailure(errMessage: e.toString()));
-    }
+    Box<Note> notesBox = Hive.box<Note>(kNotesBox);
+    notes = notesBox.values.toList();
+    emit(NotesSuccess());
   }
 }

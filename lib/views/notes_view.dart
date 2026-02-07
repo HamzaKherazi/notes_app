@@ -27,7 +27,7 @@ class NotesView extends StatelessWidget {
         },
         child: Icon(Icons.add, size: 24, color: Colors.black),
       ),
-      body: BlocProvider<NotesCubit>(
+      body: BlocProvider(
         create: (context) => NotesCubit(),
         child: const NotesViewBody(),
       ),
