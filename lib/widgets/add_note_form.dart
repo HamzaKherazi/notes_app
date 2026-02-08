@@ -39,9 +39,9 @@ class _AddNoteFormState extends State<AddNoteForm> {
               content = value;
             },
           ),
-          const SizedBox(height: 32),
+          const SizedBox(height: 16),
           ColorsListview(),
-          const SizedBox(height: 32),
+          const SizedBox(height: 16),
           CustomButton(
             onTap: () {
               if (formKey.currentState!.validate()) {
@@ -50,7 +50,7 @@ class _AddNoteFormState extends State<AddNoteForm> {
                   title: title!,
                   content: content!,
                   date: MyDate.getDate(),
-                  color: BlocProvider.of<AddNoteCubit>(context).color!.value,
+                  color: BlocProvider.of<AddNoteCubit>(context).color.value,
                 );
                 BlocProvider.of<AddNoteCubit>(context).addNote(note);
               } else {

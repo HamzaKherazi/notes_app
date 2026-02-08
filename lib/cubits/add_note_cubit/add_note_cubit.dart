@@ -12,7 +12,7 @@ class AddNoteCubit extends Cubit<AddNoteState> {
   Color color = Color(0xFFF5C475);
 
   void addNote(Note note) async {
-    note.color = color!.value;
+    note.color = color.value;
     emit(AddNoteLoading());
     try {
       var notesBox = Hive.box<Note>(kNotesBox);
