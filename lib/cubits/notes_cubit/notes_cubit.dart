@@ -13,7 +13,7 @@ class NotesCubit extends Cubit<NotesState> {
 
   getAllNotes() {
     Box<Note> notesBox = Hive.box<Note>(kNotesBox);
-    notes = notesBox.values.toList();
+    notes = notesBox.values.toList().reversed.toList();
     emit(NotesSuccess());
   }
 }
